@@ -1,49 +1,69 @@
-# Chud
+<p align="center">
+  <img src=".github/assets/icon.png" alt="Chud" width="128">
+</p>
+<h1 align="center">Chud</h1>
+<p align="center">A to-do list that drops down from your MacBook's notch.</p>
+<p align="center">
+  <a href="https://github.com/joshuagemvicente/chud/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/joshuagemvicente/chud?style=flat-square" /></a>
+  <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-blue?style=flat-square" />
+  <img alt="Built with Swift" src="https://img.shields.io/badge/Swift-native-orange?style=flat-square" />
+</p>
 
-A to-do list that drops down from the MacBook notch. Native Swift, no dependencies, macOS 14+.
+<picture>
+  <source srcset=".github/assets/screenshot-dark.png" media="(prefers-color-scheme: dark)">
+  <source srcset=".github/assets/screenshot-light.png" media="(prefers-color-scheme: light)">
+  <img src=".github/assets/screenshot-light.png" alt="Chud open under the notch, showing four to-dos">
+</picture>
 
-## Install
+---
 
-Download `Chud.dmg` from the latest release, open it, and drag Chud to Applications.
-Needs Apple Silicon. The app isn't notarized, so the first time macOS will block it:
-allow it in System Settings → Privacy & Security.
+### Installation
 
-## Build
+1. Download **Chud.dmg** from the [latest release](https://github.com/joshuagemvicente/chud/releases/latest).
+2. Open it and drag Chud to Applications.
+3. Open Chud, then move your pointer into the notch.
 
-    make run          build and open the app
-    make test         run the tests
-    make installer    create build/Chud.dmg
-    make icon         redraw the app icon from Scripts/MakeIcon.swift
+Chud needs a Mac with Apple Silicon and macOS 14 or later. Without a notch, it drops down from the top centre of the screen.
 
-## Where things are
+> [!NOTE]
+> Chud isn't notarized, so macOS blocks it the first time. Allow it in System Settings → Privacy & Security.
 
-| Folder | Responsible for | Start with |
-| --- | --- | --- |
-| `Sources/Chud/App` | Starting the app | `ChudApp.swift` |
-| `Sources/Chud/Todos` | The list, and saving it to disk | `TodoStore.swift` |
-| `Sources/Chud/Notch` | Finding the notch; opening, closing and sizing the window | `NotchPanel.swift` |
-| `Sources/Chud/Views` | Everything you see | `PanelView.swift` |
-| `Resources` | Icons and app metadata | |
+### Features
 
-`Todos` knows nothing about the screen, so it can change without touching the UI, and the other way round.
+- **Out of the way.** Hover over the notch to open your list. Move away and it's gone.
+- **Just a list.** Add, edit, check off and delete. No accounts, folders or due dates.
+- **Stays open when you want it.** Click Chud in the menu bar, and click again or press `Esc` to close it.
+- **Light and dark.** Follows your Mac, or choose one yourself.
+- **Private.** Your list is one file on your Mac. Chud never goes online.
 
-## What happens when you hover
+### Shortcuts
 
-1. `NotchPanel` notices the pointer and sets `PanelState.isOpen`.
-2. `PanelView` sees the change and grows the black shape out of the notch.
-3. Clicking or typing calls `TodoStore`, which updates the list and saves it.
-4. `PanelView` redraws, and `NotchPanel` resizes to the new height.
+| To | Do this |
+| --- | --- |
+| Add a to-do | Type it and press `Enter` |
+| Edit a to-do | Hover over it and click the pencil |
+| Save or cancel an edit | `Enter` or `Esc` |
+| Close the panel | `Esc` |
 
-Clicking the menu bar icon, or opening Chud again, pins the panel open until it is closed by hand
-(the icon again, or Esc).
+### Build from source
 
-## Common changes
+You need Xcode.
 
-- Colours, sizes, animation speed: `Views/Theme.swift`
-- Light and dark mode: `Views/Appearance.swift` (the choice) and `Views/Theme.swift` (the colours)
-- What a row looks like: `Views/TodoRow.swift`
-- How quickly it opens and closes: `followPointer` in `Notch/NotchPanel.swift`
-- Icons: replace an SVG in `Resources/Icons`. They come from [Dooicons](https://dooicons.vercel.app) (MIT),
-  in the Duo Solid style, except `menubar.svg`, which is Chud's own face.
+```bash
+git clone https://github.com/joshuagemvicente/chud.git
+cd chud
+make run
+```
 
-The list is saved in `~/Library/Application Support/Chud/todos.json`.
+| Command | What it does |
+| --- | --- |
+| `make run` | Builds and opens the app |
+| `make test` | Runs the tests |
+| `make installer` | Creates `build/Chud.dmg` (needs [uv](https://docs.astral.sh/uv/)) |
+| `make icon` | Redraws the app icon |
+
+To find your way around the code, read [how Chud is built](docs/ARCHITECTURE.md).
+
+---
+
+Icons by [Dooicons](https://dooicons.vercel.app) ([MIT](Resources/Icons/LICENSE))
