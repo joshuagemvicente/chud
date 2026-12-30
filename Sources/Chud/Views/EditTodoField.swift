@@ -21,7 +21,7 @@ struct EditTodoField: View {
             .padding(.leading, 36)  // lines up with the text of the other rows
             .padding(.trailing, 10)
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.innerRadius).strokeBorder(.white.opacity(0.45), lineWidth: 1)
+                RoundedRectangle(cornerRadius: Theme.innerRadius).strokeBorder(Theme.outline, lineWidth: 1)
             }
     }
 

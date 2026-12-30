@@ -40,6 +40,7 @@ Clicking the menu bar icon, or opening Chud again, pins the panel open until it 
 ## Common changes
 
 - Colours, sizes, animation speed: `Views/Theme.swift`
+- Light and dark mode: `Views/Appearance.swift` (the choice) and `Views/Theme.swift` (the colours)
 - What a row looks like: `Views/TodoRow.swift`
 - How quickly it opens and closes: `followPointer` in `Notch/NotchPanel.swift`
 - Icons: replace an SVG in `Resources/Icons`. They come from [Dooicons](https://dooicons.vercel.app) (MIT),

@@ -16,7 +16,7 @@ struct NewTodoField: View {
             .background(Theme.field, in: .rect(cornerRadius: Theme.innerRadius))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.innerRadius)
-                    .strokeBorder(.white.opacity(isFocused ? 0.45 : 0), lineWidth: 1)
+                    .strokeBorder(isFocused ? Theme.outline : .clear, lineWidth: 1)
             }
             .contentShape(.rect)
             .onTapGesture { isFocused = true }

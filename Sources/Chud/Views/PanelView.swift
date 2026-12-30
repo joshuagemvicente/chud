@@ -1,11 +1,18 @@
 import SwiftUI
 
-/// The black surface that grows out of the notch, and everything on it.
+/// The surface that grows out of the notch, and everything on it.
 struct PanelView: View {
     let store: TodoStore
     let state: PanelState
+    @AppStorage("appearance") private var appearance = Appearance.system
+    @Environment(\.colorScheme) private var systemScheme
+
+    private var scheme: ColorScheme { appearance.colorScheme ?? systemScheme }
 
     var body: some View {
+        let shape = NotchShape(
+            shoulder: state.isOpen ? Theme.shoulder : 0,
+            radius: state.isOpen ? Theme.radius : Theme.closedRadius)
         content
             .frame(width: Theme.panelWidth)
             .fixedSize()
@@ -15,13 +22,13 @@ struct PanelView: View {
             .disabled(!state.isOpen)
             .accessibilityHidden(!state.isOpen)
             .frame(width: state.surfaceSize.width, height: state.surfaceSize.height, alignment: .top)
-            .background(.black)
-            .clipShape(NotchShape(
-                shoulder: state.isOpen ? Theme.shoulder : 0,
-                radius: state.isOpen ? Theme.radius : Theme.closedRadius))
+            // At rest it is always black, to disappear into the notch.
+            .background(state.isOpen ? Theme.surface(scheme) : .black)
+            .overlay { shape.stroke(state.isOpen ? Theme.edge(scheme) : .clear, lineWidth: 2).allowsHitTesting(false) }
+            .clipShape(shape)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .ignoresSafeArea()
-            .environment(\.colorScheme, .dark)
+            .environment(\.colorScheme, scheme)
     }
 
     private var content: some View {
@@ -40,21 +47,26 @@ struct PanelView: View {
 
     /// Sits either side of the camera, level with the menu bar.
     private var header: some View {
-        HStack {
+        HStack(spacing: 0) {
             Text(summary).monospacedDigit()
             Spacer()
-            Button { NSApp.terminate(nil) } label: {
-                Icon.quit.view(size: 18).foregroundStyle(Theme.text).frame(width: 32, height: 32).contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .help("Quit Chud")
-            .accessibilityLabel("Quit Chud")
+            headerButton(appearance.icon, "Appearance: \(appearance.rawValue.capitalized)") { appearance = appearance.next }
+            headerButton(.quit, "Quit Chud") { NSApp.terminate(nil) }
         }
         .font(.system(size: 12, weight: .medium))
         .foregroundStyle(Theme.muted)
         .padding(.leading, Theme.padding + 10)
         .padding(.trailing, Theme.padding)
         .frame(height: max(state.cutout.height, 32))
+    }
+
+    private func headerButton(_ icon: Icon, _ name: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            icon.view(size: 18).foregroundStyle(Theme.text).frame(width: 32, height: 32).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .help(name)
+        .accessibilityLabel(name)
     }
 
     private var summary: String {
@@ -65,7 +77,7 @@ struct PanelView: View {
 
     private func errorMessage(_ message: String) -> some View {
         Text(message)
-            .foregroundStyle(Theme.warning)
+            .foregroundStyle(Theme.warning(scheme))
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, Theme.padding + 10)

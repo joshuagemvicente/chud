@@ -1,12 +1,17 @@
 import SwiftUI
 
-/// The surface is always black so it reads as part of the camera housing, in light and dark mode alike.
 enum Theme {
-    static let text = Color.white.opacity(0.92)
-    static let muted = Color.white.opacity(0.6)
-    static let field = Color.white.opacity(0.1)
-    static let hover = Color.white.opacity(0.08)
-    static let warning = Color.orange
+    // `primary` is near-black in light mode and near-white in dark mode.
+    static let text = Color.primary
+    static let muted = Color.primary.opacity(0.7)
+    static let field = Color.primary.opacity(0.1)
+    static let hover = Color.primary.opacity(0.08)
+    static let outline = Color.primary.opacity(0.45)
+
+    static func surface(_ scheme: ColorScheme) -> Color { scheme == .dark ? .black : Color(white: 0.98) }
+    static func warning(_ scheme: ColorScheme) -> Color { scheme == .dark ? .orange : Color(red: 0.7, green: 0.27, blue: 0) }
+    /// Dark mode blends into the notch without an edge; light mode needs one against white windows.
+    static func edge(_ scheme: ColorScheme) -> Color { scheme == .dark ? .clear : .black.opacity(0.15) }
 
     static let panelWidth: CGFloat = 360
     static let maxListHeight: CGFloat = 320

@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Dooicons (MIT), stored in Resources/Icons, except `menubar`, which is Chud's own face. All Duo Solid: Duo Stroke is too faint on black at this size.
+/// Dooicons (MIT), stored in Resources/Icons, except `menubar`, which is Chud's own face. All Duo Solid: Duo Stroke is too faint at this size.
 enum Icon: String {
-    case done, edit, delete, quit, menubar
+    case done, edit, delete, quit, system, light, dark, menubar
 
     private static var cache: [Icon: NSImage] = [:]
 
