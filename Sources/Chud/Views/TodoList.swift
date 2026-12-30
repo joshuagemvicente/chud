@@ -4,6 +4,9 @@ import SwiftUI
 struct TodoList: View {
     let store: TodoStore
     @State private var rowsHeight: CGFloat = 0
+    /// The to-do whose icon picker is open. Only one is open at a time.
+    @State private var pickingIconFor: UUID?
+    @Environment(\.isEnabled) private var isPanelOpen
 
     private var overflows: Bool { rowsHeight > Theme.maxListHeight }
 
@@ -16,7 +19,11 @@ struct TodoList: View {
                             todo: todo,
                             onToggle: { store.toggle(todo.id) },
                             onEdit: { store.edit(todo.id, text: $0) },
-                            onDelete: { store.delete(todo.id) })
+                            onIconChange: { store.setIcon(todo.id, to: $0) },
+                            onDelete: { store.delete(todo.id) },
+                            isPickingIcon: Binding(
+                                get: { pickingIconFor == todo.id },
+                                set: { pickingIconFor = $0 ? todo.id : nil }))
                     }
                 }
                 .padding(.horizontal, Theme.padding)
@@ -27,12 +34,21 @@ struct TodoList: View {
             .contentMargins(.bottom, overflows ? Theme.scrollFade : 0, for: .scrollContent)
             .frame(height: min(rowsHeight, Theme.maxListHeight))
             .mask(alignment: .bottom) { fadeAtBottom }
-            .onChange(of: rowsHeight) { old, new in
-                // Show a to-do that was just added below the fold, once the taller list is laid out.
-                guard old > 0 && new > old, let newest = store.todos.last?.id else { return }
-                DispatchQueue.main.async { proxy.scrollTo(newest, anchor: .bottom) }
+            .onChange(of: store.todos.count) { old, new in
+                guard new > old, let newest = store.todos.last?.id else { return }
+                pickingIconFor = nil
+                scroll(proxy, to: newest, anchor: .bottom)
             }
+            .onChange(of: pickingIconFor) { _, id in
+                if let id { scroll(proxy, to: id, anchor: nil) }  // just far enough to show the whole picker
+            }
+            .onChange(of: isPanelOpen) { _, isOpen in if !isOpen { pickingIconFor = nil } }
         }
+    }
+
+    /// Waits until the taller list is laid out.
+    private func scroll(_ proxy: ScrollViewProxy, to id: UUID, anchor: UnitPoint?) {
+        DispatchQueue.main.async { proxy.scrollTo(id, anchor: anchor) }
     }
 
     private var fadeAtBottom: some View {

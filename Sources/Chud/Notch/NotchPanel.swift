@@ -112,8 +112,8 @@ final class NotchPanel: NSPanel {
         withObservationTracking { _ = state.contentHeight } onChange: { [weak self] in
             DispatchQueue.main.async {
                 guard let self else { return }
+                self.followContentHeight()  // first: the height can change again while animateSurface lays out
                 if self.state.isOpen { self.animateSurface {} }
-                self.followContentHeight()
             }
         }
     }

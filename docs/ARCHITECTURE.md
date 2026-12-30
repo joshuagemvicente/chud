@@ -29,6 +29,7 @@ Clicking the menu bar icon, or opening Chud again, pins the panel open until it 
 - Colours, sizes, animation speed: `Views/Theme.swift`
 - Light and dark mode: `Views/Appearance.swift` (the choice) and `Views/Theme.swift` (the colours)
 - What a row looks like: `Views/TodoRow.swift`
+- Icons a to-do can have: add an SVG to `Resources/Icons/Todo` and its name to `Todos/TodoIcon.swift`
 - How quickly it opens and closes: `followPointer` in `Notch/NotchPanel.swift`
 - Icons: replace an SVG in `Resources/Icons`. They come from [Dooicons](https://dooicons.vercel.app) (MIT),
   in the Duo Solid style, except `menubar.svg`, which is Chud's own face.

@@ -41,6 +41,13 @@ import Observation
         save()
     }
 
+    /// Nil removes the icon.
+    func setIcon(_ id: UUID, to icon: TodoIcon?) {
+        guard let i = todos.firstIndex(where: { $0.id == id }) else { return }
+        todos[i].icon = icon?.rawValue
+        save()
+    }
+
     func delete(_ id: UUID) {
         todos.removeAll { $0.id == id }
         save()
