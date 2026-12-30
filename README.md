@@ -5,6 +5,7 @@
 <p align="center">A to-do list that drops down from your MacBook's notch.</p>
 <p align="center">
   <a href="https://github.com/joshuagemvicente/chud/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/joshuagemvicente/chud?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/joshuagemvicente/chud?style=flat-square" /></a>
   <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-blue?style=flat-square" />
   <img alt="Built with Swift" src="https://img.shields.io/badge/Swift-native-orange?style=flat-square" />
 </p>
@@ -66,4 +67,4 @@ To find your way around the code, read [how Chud is built](docs/ARCHITECTURE.md)
 
 ---
 
-Icons by [Dooicons](https://dooicons.vercel.app) ([MIT](Resources/Icons/LICENSE))
+[MIT](LICENSE) · Icons by [Dooicons](https://dooicons.vercel.app) ([MIT](Resources/Icons/LICENSE))
