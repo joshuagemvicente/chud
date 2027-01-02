@@ -47,6 +47,7 @@ Chud needs a Mac with Apple Silicon and macOS 14 or later. Without a notch, it d
 | Edit a to-do | Hover over it and click the pencil |
 | Add, edit or delete labels | Hover over a to-do and click the tag |
 | Save or cancel an edit | `Enter` or `Esc` |
+| See which version you have | Hover over the count, such as "2 left" |
 | Close the panel | `Esc` |
 
 ### Build from source
