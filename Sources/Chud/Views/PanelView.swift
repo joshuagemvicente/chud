@@ -5,6 +5,7 @@ struct PanelView: View {
     let store: TodoStore
     let updates: UpdateChecker
     let state: PanelState
+    @State private var isShowingVersion = false
     @AppStorage("appearance") private var appearance = Appearance.system
     @Environment(\.colorScheme) private var systemScheme
 
@@ -50,7 +51,13 @@ struct PanelView: View {
     /// Sits either side of the camera, level with the menu bar.
     private var header: some View {
         HStack(spacing: 0) {
-            Text(summary).monospacedDigit()
+            Text(isShowingVersion ? version : summary)
+                .monospacedDigit()
+                .frame(minWidth: 60, maxHeight: .infinity, alignment: .leading)  // steady, so hovering can't flicker
+                .contentShape(.rect)
+                .onHover { isShowingVersion = $0 }
+                .accessibilityLabel(summary)
+                .accessibilityHint(version)
             Spacer()
             headerButton(appearance.icon, "Appearance: \(appearance.rawValue.capitalized)") { appearance = appearance.next }
             headerButton(.quit, "Quit Chud") { NSApp.terminate(nil) }
@@ -69,6 +76,10 @@ struct PanelView: View {
         .buttonStyle(.plain)
         .help(name)
         .accessibilityLabel(name)
+    }
+
+    private var version: String {
+        "v\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")"
     }
 
     private var summary: String {
