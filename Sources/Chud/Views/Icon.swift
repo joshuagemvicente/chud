@@ -3,7 +3,7 @@ import SwiftUI
 /// Chud's own buttons. Dooicons (MIT), stored in Resources/Icons, except `menubar`, which is Chud's own face.
 /// All Duo Solid: Duo Stroke is too faint at this size.
 enum Icon: String {
-    case done, edit, delete, quit, system, light, dark, menubar, chooseIcon, noIcon
+    case done, edit, delete, quit, system, light, dark, menubar, label, noIcon
 
     var nsImage: NSImage { .icon(rawValue) }
 

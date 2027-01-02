@@ -6,10 +6,10 @@ final class NotchPanel: NSPanel {
     private let state = PanelState()
     private var animationCount = 0
 
-    init(store: TodoStore) {
+    init(store: TodoStore, updates: UpdateChecker) {
         super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         configureWindow()
-        installContent(store: store)
+        installContent(store: store, updates: updates)
         observeChanges()
         moveToNotch()
         orderFrontRegardless()
@@ -27,8 +27,8 @@ final class NotchPanel: NSPanel {
         becomesKeyOnlyIfNeeded = true
     }
 
-    private func installContent(store: TodoStore) {
-        let host = NSHostingView(rootView: PanelView(store: store, state: state))
+    private func installContent(store: TodoStore, updates: UpdateChecker) {
+        let host = NSHostingView(rootView: PanelView(store: store, updates: updates, state: state))
         host.sizingOptions = []  // the panel sets the size, not the content
         host.addTrackingArea(NSTrackingArea(
             rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self))

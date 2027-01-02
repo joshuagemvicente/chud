@@ -3,6 +3,7 @@ import SwiftUI
 /// The surface that grows out of the notch, and everything on it.
 struct PanelView: View {
     let store: TodoStore
+    let updates: UpdateChecker
     let state: PanelState
     @AppStorage("appearance") private var appearance = Appearance.system
     @Environment(\.colorScheme) private var systemScheme
@@ -39,6 +40,7 @@ struct PanelView: View {
                 .padding(.top, 8)
             if let error = store.error { errorMessage(error) }
             if !store.todos.isEmpty { TodoList(store: store).padding(.top, 6) }
+            if let version = updates.newVersion { updateButton(version) }
         }
         .padding(.bottom, Theme.padding)
         .font(.system(size: 13))
@@ -73,6 +75,31 @@ struct PanelView: View {
         if store.todos.isEmpty { return "To-do" }
         let left = store.todos.count { !$0.done }
         return left == 0 ? "All done" : "\(left) left"
+    }
+
+    /// Installs the new version, or opens the download page if that didn't work.
+    private func updateButton(_ version: String) -> some View {
+        let (message, action) = switch updates.progress {
+        case .notStarted: ("Chud \(version) is out", "Update")
+        case .installing: ("Updating to \(version)…", "")
+        case .failed: ("Couldn't update to \(version)", "Download")
+        }
+        return Button {
+            if updates.progress == .failed { NSWorkspace.shared.open(UpdateChecker.downloadPage) } else { updates.install() }
+        } label: {
+            HStack {
+                Text(message).foregroundStyle(Theme.muted)
+                Spacer()
+                Text(action).fontWeight(.medium)
+            }
+            .padding(.horizontal, 10)
+            .frame(height: 32)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .disabled(updates.progress == .installing)
+        .padding(.horizontal, Theme.padding)
+        .padding(.top, 6)
     }
 
     private func errorMessage(_ message: String) -> some View {

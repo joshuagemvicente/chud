@@ -19,29 +19,59 @@ final class TodoStoreTests: XCTestCase {
         XCTAssertEqual(store.todos.map(\.text), ["oat milk", "eggs"])
 
         store.toggle(store.todos[0].id)
-        store.setIcon(store.todos[0].id, to: .cart)
         store.delete(store.todos[1].id)
         XCTAssertNil(store.error)
 
         let reopened = TodoStore(file: file)
         XCTAssertEqual(reopened.todos, store.todos)
         XCTAssertTrue(reopened.todos[0].done)
-        XCTAssertEqual(reopened.todos[0].icon, "cart")
     }
 
-    /// Lists saved before icons existed, or by a newer version with more of them, must still open.
-    func testMissingAndUnknownIconsStillOpen() throws {
+    func testLabelsSurviveARestartAndDeletingOneTakesItOffEveryTodo() {
+        let store = TodoStore(file: file)
+        store.add("milk")
+        store.add("eggs")
+        let (milk, eggs) = (store.todos[0].id, store.todos[1].id)
+        var shop = Label(text: " shop ", color: "red", icon: "cart")
+        let home = Label(text: "home")
+
+        store.addLabel(shop, to: milk)
+        store.addLabel(home, to: milk)
+        store.addLabel(Label(text: "  "), to: milk)
+        store.toggleLabel(shop.id, on: eggs)
+        XCTAssertEqual(store.labels.map(\.text), ["shop", "home"])
+        XCTAssertEqual(store.todos.map(\.labels), [[shop.id, home.id], [shop.id]])
+
+        shop.text = "errands"
+        store.editLabel(shop)
+        shop.text = " "
+        store.editLabel(shop)
+        store.toggleLabel(home.id, on: milk)
+        XCTAssertNil(store.error)
+
+        let reopened = TodoStore(file: file)
+        XCTAssertEqual(reopened.labels, store.labels)
+        XCTAssertEqual(reopened.labels.map(\.text), ["errands", "home"])
+        XCTAssertEqual(reopened.todos.map(\.labels), [[shop.id], [shop.id]])
+
+        reopened.deleteLabel(shop.id)
+        XCTAssertEqual(TodoStore(file: file).labels, [home])
+        XCTAssertEqual(TodoStore(file: file).todos.map(\.labels), [[], []])
+    }
+
+    /// Lists saved before labels existed, some with an icon on the to-do itself, must still open.
+    func testListsFromBeforeLabelsStillOpen() throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        try Data(#"[{"id":"\#(UUID())","text":"old","done":true},{"id":"\#(UUID())","text":"new","done":false,"icon":"zebra"}]"#.utf8)
+        try Data(#"[{"id":"\#(UUID())","text":"old","done":true},{"id":"\#(UUID())","text":"new","done":false,"icon":"cart"}]"#.utf8)
             .write(to: file)
 
         let store = TodoStore(file: file)
         XCTAssertNil(store.error)
         XCTAssertEqual(store.todos.map(\.text), ["old", "new"])
-        XCTAssertNil(store.todos[0].icon)
+        XCTAssertNil(store.todos[0].labels)
     }
 
-    func testEveryTodoIconHasAnImage() throws {
+    func testEveryLabelIconHasAnImage() throws {
         let folder = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../Resources/Icons/Todo")
         let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
         XCTAssertEqual(

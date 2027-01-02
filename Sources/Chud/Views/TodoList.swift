@@ -4,8 +4,8 @@ import SwiftUI
 struct TodoList: View {
     let store: TodoStore
     @State private var rowsHeight: CGFloat = 0
-    /// The to-do whose icon picker is open. Only one is open at a time.
-    @State private var pickingIconFor: UUID?
+    /// The to-do whose label picker is open. Only one is open at a time.
+    @State private var pickingLabelsFor: UUID?
     @Environment(\.isEnabled) private var isPanelOpen
 
     private var overflows: Bool { rowsHeight > Theme.maxListHeight }
@@ -17,13 +17,11 @@ struct TodoList: View {
                     ForEach(store.todos) { todo in
                         TodoRow(
                             todo: todo,
-                            onToggle: { store.toggle(todo.id) },
-                            onEdit: { store.edit(todo.id, text: $0) },
-                            onIconChange: { store.setIcon(todo.id, to: $0) },
-                            onDelete: { store.delete(todo.id) },
-                            isPickingIcon: Binding(
-                                get: { pickingIconFor == todo.id },
-                                set: { pickingIconFor = $0 ? todo.id : nil }))
+                            store: store,
+                            onLabelEditorOpen: { scroll(proxy, to: todo.id, anchor: nil) },
+                            isPickingLabels: Binding(
+                                get: { pickingLabelsFor == todo.id },
+                                set: { pickingLabelsFor = $0 ? todo.id : nil }))
                     }
                 }
                 .padding(.horizontal, Theme.padding)
@@ -36,13 +34,13 @@ struct TodoList: View {
             .mask(alignment: .bottom) { fadeAtBottom }
             .onChange(of: store.todos.count) { old, new in
                 guard new > old, let newest = store.todos.last?.id else { return }
-                pickingIconFor = nil
+                pickingLabelsFor = nil
                 scroll(proxy, to: newest, anchor: .bottom)
             }
-            .onChange(of: pickingIconFor) { _, id in
+            .onChange(of: pickingLabelsFor) { _, id in
                 if let id { scroll(proxy, to: id, anchor: nil) }  // just far enough to show the whole picker
             }
-            .onChange(of: isPanelOpen) { _, isOpen in if !isOpen { pickingIconFor = nil } }
+            .onChange(of: isPanelOpen) { _, isOpen in if !isOpen { pickingLabelsFor = nil } }
         }
     }
 

@@ -33,10 +33,11 @@ Chud needs a Mac with Apple Silicon and macOS 14 or later. Without a notch, it d
 
 - **Out of the way.** Hover over the notch to open your list. Move away and it's gone.
 - **Just a list.** Add, edit, check off and delete. No accounts, folders or due dates.
-- **Icons.** Give any to-do one of 44 icons, so you can spot it at a glance.
+- **Labels.** Group to-dos with your own labels, each with a colour and one of 44 icons.
 - **Stays open when you want it.** Click Chud in the menu bar, and click again or press `Esc` to close it.
+- **Updates itself.** When a new version is out, click Update under your list. Chud installs it and reopens.
 - **Light and dark.** Follows your Mac, or choose one yourself.
-- **Private.** Your list is one file on your Mac. Chud never goes online.
+- **Private.** Your list stays in files on your Mac. Chud only goes online to check GitHub for a new version, and to download it when you ask.
 
 ### Shortcuts
 
@@ -44,7 +45,7 @@ Chud needs a Mac with Apple Silicon and macOS 14 or later. Without a notch, it d
 | --- | --- |
 | Add a to-do | Type it and press `Enter` |
 | Edit a to-do | Hover over it and click the pencil |
-| Give a to-do an icon | Hover over it and click the smiley |
+| Add, edit or delete labels | Hover over a to-do and click the tag |
 | Save or cancel an edit | `Enter` or `Esc` |
 | Close the panel | `Esc` |
 
