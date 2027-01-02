@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The grid of icons that opens under a to-do.
+/// The grid of icons that a label can have.
 struct IconPicker: View {
     let selected: TodoIcon?
     /// Called with nil when the icon is removed.
@@ -20,22 +20,25 @@ struct IconPicker: View {
     }
 
     private func option(_ icon: TodoIcon?, image: NSImage, name: String) -> some View {
-        IconOption(image: image, name: name, isSelected: icon == selected) { onChange(icon) }
+        PickerOption(name: name, isSelected: icon == selected) {
+            onChange(icon)
+        } content: {
+            Image(nsImage: image).resizable().frame(width: 18, height: 18)
+        }
     }
 }
 
-private struct IconOption: View {
-    let image: NSImage
+/// One choice in a row or grid of them.
+struct PickerOption<Content: View>: View {
     let name: String
     let isSelected: Bool
     let action: () -> Void
+    @ViewBuilder let content: Content
     @State private var isHovering = false
 
     var body: some View {
         Button(action: action) {
-            Image(nsImage: image)
-                .resizable()
-                .frame(width: 18, height: 18)
+            content
                 .frame(maxWidth: .infinity)
                 .frame(height: 32)
                 .background(isHovering ? Theme.hover : .clear, in: .rect(cornerRadius: 6))
