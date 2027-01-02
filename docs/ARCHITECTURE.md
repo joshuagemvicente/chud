@@ -35,6 +35,8 @@ Clicking the menu bar icon, or opening Chud again, pins the panel open until it 
 - Icons a label can have: add an SVG to `Resources/Icons/Todo` and its name to `Todos/TodoIcon.swift`
 - Where and how often it checks for updates: `App/UpdateChecker.swift`. It compares the latest GitHub release's tag
   with the version in `Resources/Info.plist`, so raise that version before each release.
+- Installing an update: `App/UpdateInstaller.swift`. It uses `Chud.dmg` from the latest release, so every release needs
+  that file, under that name.
 - How quickly it opens and closes: `followPointer` in `Notch/NotchPanel.swift`
 - Icons: replace an SVG in `Resources/Icons`. They come from [Dooicons](https://dooicons.vercel.app) (MIT),
   in the Duo Solid style, except `menubar.svg`, which is Chud's own face.

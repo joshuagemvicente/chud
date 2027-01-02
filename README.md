@@ -35,9 +35,9 @@ Chud needs a Mac with Apple Silicon and macOS 14 or later. Without a notch, it d
 - **Just a list.** Add, edit, check off and delete. No accounts, folders or due dates.
 - **Labels.** Group to-dos with your own labels, each with a colour and one of 44 icons.
 - **Stays open when you want it.** Click Chud in the menu bar, and click again or press `Esc` to close it.
-- **Tells you about updates.** When a new version is out, a download link appears under your list.
+- **Updates itself.** When a new version is out, click Update under your list. Chud installs it and reopens.
 - **Light and dark.** Follows your Mac, or choose one yourself.
-- **Private.** Your list stays in files on your Mac. Chud only goes online to ask GitHub if there's a new version.
+- **Private.** Your list stays in files on your Mac. Chud only goes online to check GitHub for a new version, and to download it when you ask.
 
 ### Shortcuts
 
