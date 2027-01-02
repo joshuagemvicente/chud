@@ -15,7 +15,10 @@ import AppKit
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         quitOtherCopies()
-        panel = NotchPanel(store: TodoStore(file: .applicationSupportDirectory.appending(path: "Chud/todos.json")))
+        let updates = UpdateChecker()
+        panel = NotchPanel(
+            store: TodoStore(file: .applicationSupportDirectory.appending(path: "Chud/todos.json")), updates: updates)
+        updates.start()
         addMenuBarItem()
     }
 

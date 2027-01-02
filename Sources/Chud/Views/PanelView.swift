@@ -3,6 +3,7 @@ import SwiftUI
 /// The surface that grows out of the notch, and everything on it.
 struct PanelView: View {
     let store: TodoStore
+    let updates: UpdateChecker
     let state: PanelState
     @AppStorage("appearance") private var appearance = Appearance.system
     @Environment(\.colorScheme) private var systemScheme
@@ -39,6 +40,7 @@ struct PanelView: View {
                 .padding(.top, 8)
             if let error = store.error { errorMessage(error) }
             if !store.todos.isEmpty { TodoList(store: store).padding(.top, 6) }
+            if let version = updates.newVersion { updateButton(version) }
         }
         .padding(.bottom, Theme.padding)
         .font(.system(size: 13))
@@ -73,6 +75,22 @@ struct PanelView: View {
         if store.todos.isEmpty { return "To-do" }
         let left = store.todos.count { !$0.done }
         return left == 0 ? "All done" : "\(left) left"
+    }
+
+    private func updateButton(_ version: String) -> some View {
+        Button { NSWorkspace.shared.open(UpdateChecker.downloadPage) } label: {
+            HStack {
+                Text("Chud \(version) is out").foregroundStyle(Theme.muted)
+                Spacer()
+                Text("Download").fontWeight(.medium)
+            }
+            .padding(.horizontal, 10)
+            .frame(height: 32)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, Theme.padding)
+        .padding(.top, 6)
     }
 
     private func errorMessage(_ message: String) -> some View {
